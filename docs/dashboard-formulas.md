@@ -1,4 +1,4 @@
-# Dashboard Formulas — Mentor Command Center
+# Dashboard Formulas: Mentor Command Center
 
 This document describes the calculation formulas for **Component 1: Cohort Overview Stats** and **Component 2: Learner Progress Board** on the Mentor Command Center page.
 
@@ -18,7 +18,7 @@ Where:
   N = total learners in cohort
 ```
 
-### Formula (by status — used in mock)
+### Formula (by status: used in mock)
 
 ```
 Completion Rate (%) = (learners with status = COMPLETED / total learners) × 100
@@ -55,7 +55,7 @@ Where:
 
 ### Example with mock_data
 
-Only one graded submission (Sarah — Module 4):
+Only one graded submission (Sarah - Module 4):
 
 ```
 Avg Score = 45 / 1 = 45
@@ -92,7 +92,7 @@ No learners with AT_RISK/STUCK status → `At Risk Count = 0` (mock provides `3`
 
 ---
 
-## 4. Learner Progress Board — Column classification
+## 4. Learner Progress Board: Column classification
 
 The Kanban board splits learners into 3 columns:
 
@@ -114,7 +114,7 @@ function categorizeLearner(status: LearnerStatus): BoardColumn {
 
 ---
 
-## 5. Status Tag — Display color and label
+## 5. Status Tag: Display color and label
 
 | Status           | UI label       | Color   |
 |------------------|----------------|---------|

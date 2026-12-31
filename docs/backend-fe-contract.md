@@ -1,4 +1,4 @@
-# Sinaptik Mentor Portal — Database Schema & FE Contract
+# Sinaptik Mentor Portal: Database Schema & FE Contract
 
 This document defines the **database tables** the backend must implement to connect with the FE prototype, along with the **mentor workflow** and API mapping.
 
@@ -142,7 +142,7 @@ erDiagram
 | `avg_response_time_hours` | DECIMAL(6,2) | nullable | Ops metric |
 | `active_this_week` | INT | nullable | Ops metric |
 
-> `at_risk_count`, `pending_review_count` — **derive** from `learners`; no separate columns needed.
+> `at_risk_count`, `pending_review_count` - **derive** from `learners`; no separate columns needed.
 
 ---
 
@@ -310,7 +310,7 @@ One quiz payload per submission (Marking page).
 
 ### 4.17 `mentor_tasks`
 
-Work queue — core operational table.
+Work queue - core operational table.
 
 | Column | Type | Constraints | Notes |
 |--------|------|-------------|-------|
@@ -422,7 +422,7 @@ FE Dashboard **does not need 4 charts**. BE returns `GET /mentor/dashboard`:
 | `stuckOrAtRisk` | `learners` WHERE status IN (STUCK, AT_RISK) |
 | Board columns | Group `learners` by status mapping above |
 
-> Charts (`weekly_engagement`, `score_distribution`, `module_completion`, `skill_averages`) — **phase 2 / admin analytics**; not required for the mentor workflow.
+> Charts (`weekly_engagement`, `score_distribution`, `module_completion`, `skill_averages`) - **phase 2 / admin analytics**; not required for the mentor workflow.
 
 ---
 
@@ -430,15 +430,15 @@ FE Dashboard **does not need 4 charts**. BE returns `GET /mentor/dashboard`:
 
 | FE Route | GET | POST / PATCH |
 |----------|-----|--------------|
-| `/` | `GET /mentor/dashboard` | — |
+| `/` | `GET /mentor/dashboard` | n/a |
 | `/tasks` | `GET /mentor/tasks?mentor_id=` | `PATCH /mentor/tasks/:id` |
 | `/marking/:id` | `GET /submissions/:id`, `GET /marking-quizzes/:submissionId` | `POST /submissions/:id/mentor-grading` |
 | `/review/:id` | `GET /review-requests/:id`, `GET /submissions/:submissionId` | `POST /review-requests/:id/resolve` |
 | `/notifications` | `GET /notifications?mentor_id=` | `PATCH /notifications/:id/read` |
-| `/learners` | `GET /learners?mentor_id=&status=` | — |
+| `/learners` | `GET /learners?mentor_id=&status=` | n/a |
 | `/learners/:id` | `GET /learners/:id`, `GET /activity-logs?learner_id=` | `PATCH /learners/:id/status` |
 | `/chat/:learnerId` | `GET /conversations`, `GET /messages` | `POST /conversations/:id/messages` |
-| `/programs` | `GET /programs`, `GET /fields` | — |
+| `/programs` | `GET /programs`, `GET /fields` | n/a |
 
 ---
 

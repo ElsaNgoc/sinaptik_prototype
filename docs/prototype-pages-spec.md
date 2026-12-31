@@ -1,4 +1,4 @@
-# Sinaptik Mentor Portal — Page Specification (Prototype)
+# Sinaptik Mentor Portal: Page Specification (Prototype)
 
 This document describes the intended page structure, features, and user flows for the Sinaptik mentor prototype. It is based on the product owner's page order and is meant for review before frontend and mock-data updates.
 
@@ -28,8 +28,8 @@ Comparison of the Figma mockups against this spec and the current codebase.
 
 | Element | Figma | Spec | Status |
 |---------|-------|------|--------|
-| Mentor identity | Puja Pramudya · Data Analytics Bootcamp — Batch 7 (2026) | Mentor persona | ✅ Match |
-| Sidebar nav | Dashboard, Tasks, Learners, Notifications, Course Catalog | Same 5 items (Chatbox not in sidebar) | ✅ Match — **update spec**: Chatbox is header-only |
+| Mentor identity | Puja Pramudya · Data Analytics Bootcamp - Batch 7 (2026) | Mentor persona | ✅ Match |
+| Sidebar nav | Dashboard, Tasks, Learners, Notifications, Course Catalog | Same 5 items (Chatbox not in sidebar) | ✅ Match - **update spec**: Chatbox is header-only |
 | Sidebar badges | Dashboard **26**, Tasks **3**, Notifications **5** | Tasks + Notifications badges | ✅ Match |
 | Header icons | Chat, Notifications bell, Profile avatar | Chatbox + Notifications | ✅ Match |
 | Cohort size | **186** learners total, **21** under Puja | Multi-course mentor | ✅ Match |
@@ -38,22 +38,22 @@ Comparison of the Figma mockups against this spec and the current codebase.
 
 | Page | Figma | Spec | Gap / action |
 |------|-------|------|--------------|
-| **1. Dashboard** | 2 KPI cards only (52.4%, 45/100); 4 charts; 3-column board | Same structure | ⚠️ Code still shows 6 stat cards + alerts panel — trim in FE pass |
-| **2. Tasks** | Calendar (Jul 2026) + grouped todo + **Request Review** section; 2 courses | Course → Module → Assignment + separate student requests | ✅ Match — requests live inside Tasks page in Figma |
-| **3. Marking** | Not in Figma set | Inline highlight + @mentions | ⏳ No Figma yet — keep spec |
+| **1. Dashboard** | 2 KPI cards only (52.4%, 45/100); 4 charts; 3-column board | Same structure | ⚠️ Code still shows 6 stat cards + alerts panel - trim in FE pass |
+| **2. Tasks** | Calendar (Jul 2026) + grouped todo + **Request Review** section; 2 courses | Course → Module → Assignment + separate student requests | ✅ Match - requests live inside Tasks page in Figma |
+| **3. Marking** | Not in Figma set | Inline highlight + @mentions | ⏳ No Figma yet - keep spec |
 | **4. Requested Review** | Folded into Tasks "Request Review" group | Separate page | ⚠️ Figma groups under Tasks; can share route with `?type=review` |
-| **5. Learners** | Table: Name, Module, Status, Score, Risk, Last Active, View; search + sort | Search + filter by status | ✅ Match — add Score + Risk columns in FE |
-| **6. Learner Profile** | Name + message icon; enrollment; Pending Mentor + drop-off risk; 3 metrics; Learning snapshot + Modules visited | Profile + metrics + charts | ✅ Match — Figma drops activity timeline from visible fold (keep in spec) |
-| **7. Chatbox** | Full-screen overlay; learner list + thread; sample Puja ↔ Sari conversation | Chat list + messages | ✅ Match — accessed via header, not sidebar |
-| **8. Notifications** | Titled **"Inbox"**; tabs: All / Mentor Request / Assignment Submission | Unified notification center | ✅ Match — label nav "Notifications", page title "Inbox" |
+| **5. Learners** | Table: Name, Module, Status, Score, Risk, Last Active, View; search + sort | Search + filter by status | ✅ Match - add Score + Risk columns in FE |
+| **6. Learner Profile** | Name + message icon; enrollment; Pending Mentor + drop-off risk; 3 metrics; Learning snapshot + Modules visited | Profile + metrics + charts | ✅ Match - Figma drops activity timeline from visible fold (keep in spec) |
+| **7. Chatbox** | Full-screen overlay; learner list + thread; sample Puja ↔ Sari conversation | Chat list + messages | ✅ Match - accessed via header, not sidebar |
+| **8. Notifications** | Titled **"Inbox"**; tabs: All / Mentor Request / Assignment Submission | Unified notification center | ✅ Match - label nav "Notifications", page title "Inbox" |
 | **9. Course Catalog** | Grouped by field; active cohort badge on bootcamp; module lists | Sinaptik catalog | ✅ Match |
 
 ### Resolved from Figma (formerly open questions)
 
 1. **Dashboard KPIs:** Exactly **2 cards** (completion rate + average score).
-2. **Alerts vs Notifications:** **Merge** — no separate Alerts nav; use Notifications / Inbox only.
+2. **Alerts vs Notifications:** **Merge** - no separate Alerts nav; use Notifications / Inbox only.
 3. **Marking vs Requested Review:** **Same grading component**, different entry context (task type `submission` vs `review_request`).
-4. **Chatbox:** **Header icon only**, not sidebar — phase 1 included.
+4. **Chatbox:** **Header icon only**, not sidebar - phase 1 included.
 5. **Course catalog route:** `/programs`; display label **Course Catalog**. Legacy `/mentor/*` paths redirect to the routes above.
 
 ### Mock data anchors (from Figma)
@@ -61,11 +61,11 @@ Comparison of the Figma mockups against this spec and the current codebase.
 | Key | Value |
 |-----|-------|
 | Demo mentor | Puja Pramudya (`m1`) |
-| Primary cohort | Data Analytics Bootcamp — Batch 7 (2026) · 186 learners |
+| Primary cohort | Data Analytics Bootcamp - Batch 7 (2026) · 186 learners |
 | Puja's learners | 21 |
 | Dashboard KPIs | Completion 52.4% · Avg score 45/100 |
-| Featured learner | Sari Dewi — Pending Mentor, Mod 4, score 45, engagement 68, progress 50%, drop-off High |
-| Second course | Data Science — Batch 5 (2026) |
+| Featured learner | Sari Dewi - Pending Mentor, Mod 4, score 45, engagement 68, progress 50%, drop-off High |
+| Second course | Data Science - Batch 5 (2026) |
 | Task courses | Bootcamp Batch 7 + Data Science Batch 5 |
 | Board samples | Stuck: Santoso, Udin · Review: Dewi, Pratama · On track: Wijaya, Sari |
 
@@ -96,10 +96,10 @@ Two primary KPI cards:
 
 #### B. Analytics charts (four charts, in order)
 
-1. **Weekly engagement** — Bar or grouped bar chart showing logins and/or submissions per day over the past week.
-2. **Module completion** — Horizontal bar chart: each module vs number of learners who completed it.
-3. **Score distribution** — Histogram or vertical bar chart: count of submissions per score range (e.g. 0–49, 50–69, 70–89, 90–100).
-4. **Cohort skill averages** — Horizontal bar chart: average proficiency per skill area (e.g. Data Wrangling, Machine Learning).
+1. **Weekly engagement** - Bar or grouped bar chart showing logins and/or submissions per day over the past week.
+2. **Module completion** - Horizontal bar chart: each module vs number of learners who completed it.
+3. **Score distribution** - Histogram or vertical bar chart: count of submissions per score range (e.g. 0–49, 50–69, 70–89, 90–100).
+4. **Cohort skill averages** - Horizontal bar chart: average proficiency per skill area (e.g. Data Wrangling, Machine Learning).
 
 #### C. Learner progress board (bottom)
 
@@ -166,11 +166,11 @@ Mentor planning their day: what to grade today and which students asked for help
 ```
 Course name
   └── Module name
-        └── Assignment — [Student name] — [submitted at] — [status]
+        └── Assignment - [Student name] - [submitted at] - [status]
 ```
 
 - A mentor may teach **one or many courses**; the task list must support **at least 1 course with no upper limit**.
-- Each task item represents a **normal submission** awaiting standard mentor grading (not a special "requested review" escalation — those go in section B).
+- Each task item represents a **normal submission** awaiting standard mentor grading (not a special "requested review" escalation - those go in section B).
 - Clicking a task opens **Marking** (page 3) for that submission.
 
 **Task item fields:**
@@ -210,9 +210,9 @@ Mentor opens Tasks
 
 ### Data requirements (mock)
 
-- `courses[]` — mentor may be linked to multiple course IDs
+- `courses[]` - mentor may be linked to multiple course IDs
 - `tasks[]` or derived from `submissions[]` with: `courseId`, `moduleId`, `assignmentTitle`, `learnerId`, `dueDate` / `submittedAt`, `status`
-- `reviewRequests[]` — student name, assignment reference, request message, `learnerId`, `submissionId`, timestamp
+- `reviewRequests[]` - student name, assignment reference, request message, `learnerId`, `submissionId`, timestamp
 
 ### Interactions
 
@@ -287,7 +287,7 @@ Mentor arrives from Tasks (or Learner Profile → Review submission)
 | | Marking | Requested Review |
 |---|---------|------------------|
 | Trigger | Normal submission in task queue | Student clicked "Request mentor review" after AI feedback |
-| Student question | Not required | Required — student explains what they don't understand |
+| Student question | Not required | Required - student explains what they don't understand |
 | Mentor reply | Inline comments on work | Dedicated answer field for the student's question |
 
 ---
@@ -426,7 +426,7 @@ Mentor gathering context before grading or messaging.
 #### A. Header
 
 - Learner name and avatar
-- **Message icon** — opens **Chatbox** (page 7) with this learner pre-selected
+- **Message icon** - opens **Chatbox** (page 7) with this learner pre-selected
 - Status badge and assigned mentor
 
 #### B. Enrollment & progress
@@ -530,9 +530,9 @@ Mentor staying informed without leaving the platform or checking personal inbox.
 
 | Type | Example |
 |------|---------|
-| **AI alert** | "Sarah Jenkins — drop-off risk increased to High" |
+| **AI alert** | "Sarah Jenkins - drop-off risk increased to High" |
 | **Student request** | "Alex Chen requested review on M3: Data Wrangling" |
-| **Submission** | "New submission from Jamie Lee — pending grading" |
+| **Submission** | "New submission from Jamie Lee - pending grading" |
 | **System** | "Cohort week 4 starts Monday" |
 | **Mention** | "@you were mentioned in feedback on Priya's submission" |
 | **Chat** | "New message from Tom Baker" (optional link to Chatbox) |
@@ -616,7 +616,7 @@ Mentor opens Course Catalog
 ### Data requirements (mock)
 
 - `courses[]` / `programs[]` from Sinaptik catalog: id, name, fieldId, description, modules[]
-- `mentorCourseIds[]` — which courses the logged-in mentor teaches
+- `mentorCourseIds[]` - which courses the logged-in mentor teaches
 
 ### Relation to current prototype
 
@@ -636,7 +636,7 @@ Nav order per Figma (Chatbox is **not** in the sidebar):
 
 **Header (top-right):** Chat icon → Chatbox · Notification bell → Notifications/Inbox · Profile avatar.
 
-**Marking** and **Requested Review** are task/detail views — not top-level nav items. They open from Tasks, Notifications, Learner Profile, or Dashboard board.
+**Marking** and **Requested Review** are task/detail views - not top-level nav items. They open from Tasks, Notifications, Learner Profile, or Dashboard board.
 
 Suggested badges:
 
@@ -673,7 +673,7 @@ flowchart TD
 ## Remaining open questions
 
 1. **Multi-course scope:** Should Dashboard analytics aggregate all mentor courses, or allow per-course filter?
-2. **Learner portal:** Out of scope for mentor FE pass — confirm unchanged for now.
+2. **Learner portal:** Out of scope for mentor FE pass - confirm unchanged for now.
 
 ---
 
